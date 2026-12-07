@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "remote-tech-ai-jobs-api",
-    "title": "Remote Tech & AI Jobs Aggregator (8+ Sources + Only New)",
-    "description": "Deduplicated remote tech, software engineering, and AI/ML job feed from 8+ official public APIs & ATS boards (Himalayas, Jobicy, Arbeitnow, RemoteOK, We Work Remotely, HN Who's Hiring, Greenhouse, Ashby). Normalizes salaries, seniority, tech stack tags, and remote region with built-in only-new delta alerts.",
+    "title": "Remote Tech & AI Jobs Aggregator (7+ Sources + Only New)",
+    "description": "Deduplicated remote tech, software engineering, and AI/ML job feed from 7+ official public APIs & ATS boards (Jobicy, Arbeitnow, RemoteOK, We Work Remotely, HN Who's Hiring, Greenhouse, Ashby). Normalizes salaries, seniority, tech stack tags, and remote region with built-in only-new delta alerts.",
     "version": "1.0",
     "buildTag": "latest",
     "meta": {

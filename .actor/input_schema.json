@@ -9,7 +9,6 @@
             "description": "Official public job APIs and RSS/ATS sources to aggregate. Note: 'remotive' is opt-in and should be polled at most 4x/day per Remotive API terms.",
             "editor": "stringList",
             "default": [
-                "himalayas",
                 "jobicy",
                 "arbeitnow",
                 "remoteok",
@@ -19,7 +18,6 @@
                 "ashby"
             ],
             "prefill": [
-                "himalayas",
                 "jobicy",
                 "arbeitnow",
                 "remoteok",

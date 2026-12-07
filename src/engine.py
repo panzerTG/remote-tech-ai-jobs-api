@@ -212,7 +212,7 @@ def classify_seniority(title: str, explicit: list[str] | str | None = None) -> s
 def classify_remote_scope(location: str | None) -> str:
     low = (location or "").lower().strip()
     if not low or low in ("remote", "remote only", "fully remote"):
-        return "worldwide"
+        return "unspecified"
     if any(k in low for k in ("worldwide", "anywhere", "global", "everywhere", "work from anywhere")):
         return "worldwide"
     has_us = bool(re.search(r"\b(usa|u\.s\.|united states|us only|north america|americas|san francisco|new york|seattle|austin|boston)\b", low)) or low == "us"
@@ -459,7 +459,7 @@ def fetch_jobicy(limit: int, include_description: bool) -> list[dict[str, Any]]:
             company=j.get("companyName") or "",
             url=j.get("url") or "https://jobicy.com",
             apply_url=j.get("url") or "https://jobicy.com",
-            location=j.get("jobGeo") or "Anywhere",
+            location=j.get("jobGeo") or "Remote",
             employment_type=jtype or None,
             seniority_raw=j.get("jobLevel"),
             raw_tags=tags,
@@ -523,7 +523,7 @@ def fetch_remoteok(limit: int, include_description: bool) -> list[dict[str, Any]
             company=j.get("company") or "",
             url=rok_url,
             apply_url=rok_url,  # Respect Remote OK attribution link requirement
-            location=j.get("location") or "Worldwide",
+            location=j.get("location") or "Remote",
             raw_tags=j.get("tags") or [],
             salary_min=j.get("salary_min"),
             salary_max=j.get("salary_max"),
@@ -712,7 +712,7 @@ def fetch_remotive(limit: int, include_description: bool) -> list[dict[str, Any]
             company=j.get("company_name") or "",
             url=r_url,
             apply_url=r_url,
-            location=j.get("candidate_required_location") or "Worldwide",
+            location=j.get("candidate_required_location") or "Remote",
             employment_type=j.get("job_type"),
             raw_tags=([j["category"]] if j.get("category") else []) + (j.get("tags") or []),
             salary_raw=j.get("salary"),
@@ -747,7 +747,6 @@ def aggregate_jobs(
     ash_slugs = ashby_boards or ["linear", "openai", "notion", "ramp", "perplexity", "cohere"]
 
     dispatch = {
-        "himalayas": lambda: fetch_himalayas(per_source_limit, include_description),
         "jobicy": lambda: fetch_jobicy(per_source_limit, include_description),
         "arbeitnow": lambda: fetch_arbeitnow(per_source_limit, include_description),
         "remoteok": lambda: fetch_remoteok(per_source_limit, include_description),

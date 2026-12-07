@@ -43,6 +43,8 @@ class TestRemoteJobsUnit(unittest.TestCase):
         self.assertEqual(classify_seniority("Senior Backend Engineer"), "senior")
         self.assertEqual(classify_seniority("Engineering Intern"), "intern")
         self.assertEqual(classify_remote_scope("Anywhere in the world"), "worldwide")
+        self.assertEqual(classify_remote_scope("Remote"), "unspecified")
+        self.assertEqual(classify_remote_scope(""), "unspecified")
         self.assertEqual(classify_remote_scope("United States (Remote)"), "us")
         self.assertEqual(classify_remote_scope("Berlin, Germany"), "eu")
 
@@ -61,7 +63,6 @@ class TestRemoteJobsLive(unittest.TestCase):
     def test_aggregate_all_default_sources(self):
         jobs, keys, meta = aggregate_jobs(
             sources=[
-                "himalayas",
                 "jobicy",
                 "arbeitnow",
                 "remoteok",
@@ -80,12 +81,12 @@ class TestRemoteJobsLive(unittest.TestCase):
         self.assertGreater(meta["totalRawFetched"], 50)
         self.assertGreaterEqual(len(jobs), 20)
         self.assertEqual(len(set(j["jobKey"] for j in jobs)), len(jobs))
-        # At least 6 of the 8 live boards should respond with rows
+        # At least 5 of the 7 live boards should respond with rows
         healthy = sum(1 for c in meta["sourceRawCounts"].values() if c > 0)
-        self.assertGreaterEqual(healthy, 6)
+        self.assertGreaterEqual(healthy, 5)
         # Delta check: run two boards, feed emitted keys back, confirm 0 repeats
         batch1, _, _ = aggregate_jobs(
-            sources=["himalayas", "jobicy"],
+            sources=["jobicy", "arbeitnow"],
             per_source_limit=15,
             max_items=50,
             published_within_days=30,
@@ -93,7 +94,7 @@ class TestRemoteJobsLive(unittest.TestCase):
         )
         self.assertGreater(len(batch1), 0)
         batch2, _, _ = aggregate_jobs(
-            sources=["himalayas", "jobicy"],
+            sources=["jobicy", "arbeitnow"],
             per_source_limit=15,
             max_items=50,
             published_within_days=30,

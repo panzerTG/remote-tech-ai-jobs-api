@@ -14,7 +14,6 @@ from typing import Any
 from .engine import aggregate_jobs
 
 DEFAULT_SOURCES = [
-    "himalayas",
     "jobicy",
     "arbeitnow",
     "remoteok",
@@ -114,13 +113,23 @@ async def _run_apify() -> None:
         async def emit(chunk: list[dict[str, Any]], event_name: str) -> tuple[int, bool]:
             try:
                 res = await Actor.charge(event_name=event_name, count=len(chunk))
-                hit_limit = bool(getattr(res, "event_charge_limit_reached", False))
-                charged = getattr(res, "charged_count", None)
-                if hit_limit and isinstance(charged, int) and 0 <= charged < len(chunk):
-                    chunk = chunk[:charged]
             except Exception as exc:
-                Actor.log.debug("Charge '%s' skipped (non-PPE/local): %s", event_name, exc)
-                hit_limit = False
+                if Actor.is_at_home():
+                    Actor.log.error("Charging failed for event '%s' (%d items): %s", event_name, len(chunk), exc)
+                    raise RuntimeError(f"Billing charge failed for event '{event_name}': {exc}") from exc
+                Actor.log.debug("Charge '%s' skipped in local mode: %s", event_name, exc)
+                if chunk:
+                    await Actor.push_data(chunk)
+                return len(chunk), False
+
+            hit_limit = bool(getattr(res, "event_charge_limit_reached", False))
+            charged = getattr(res, "charged_count", None)
+            if isinstance(charged, int):
+                if hit_limit and 0 <= charged < len(chunk):
+                    chunk = chunk[:charged]
+                elif 0 < charged < len(chunk):
+                    chunk = chunk[:charged]
+                    hit_limit = True
 
             if chunk:
                 await Actor.push_data(chunk)

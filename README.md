@@ -1,6 +1,6 @@
-# Remote Tech & AI Jobs Aggregator (8+ Sources + Only New)
+# Remote Tech & AI Jobs Aggregator (7+ Sources + Only New)
 
-Fast, proxy-free, **cross-board deduplicated** feed of remote software engineering, data, and AI/ML jobs aggregated in parallel from **8+ official public APIs, RSS feeds, and direct ATS job boards**.
+Fast, proxy-free, **cross-board deduplicated** feed of remote software engineering, data, and AI/ML jobs aggregated in parallel from **7+ official public APIs, RSS feeds, and direct ATS job boards**.
 
 Every record preserves **full source attribution** and **direct canonical URLs** back to the originating platform.
 
@@ -8,7 +8,6 @@ Every record preserves **full source attribution** and **direct canonical URLs**
 
 | Source | Type | Highlights |
 | :--- | :--- | :--- |
-| **Himalayas** | Public JSON API | 100k+ remote jobs with salary, currency, seniority & timezone limits |
 | **Jobicy** | Public v3 JSON API | Curated remote tech & product roles with region & level tags |
 | **Arbeitnow** | Public JSON API | Strong European & global remote engineering listings |
 | **Remote OK** | Public JSON API | Classic global remote startup & developer roles |
