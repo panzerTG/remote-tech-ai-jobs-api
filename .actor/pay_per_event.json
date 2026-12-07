@@ -1,0 +1,12 @@
+{
+    "actor-start": {
+        "eventTitle": "Actor run started",
+        "eventDescription": "Base fee charged once per run.",
+        "eventPriceUsd": 0.002
+    },
+    "job-item": {
+        "eventTitle": "Deduplicated job listing",
+        "eventDescription": "Charged per normalized, deduplicated job returned ($0.50 per 1,000 jobs).",
+        "eventPriceUsd": 0.0005
+    }
+}

@@ -1,0 +1,153 @@
+{
+    "title": "Remote Tech & AI Jobs Aggregator Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sources": {
+            "title": "Job Sources",
+            "type": "array",
+            "description": "Official public job APIs and RSS/ATS sources to aggregate. Note: 'remotive' is opt-in and should be polled at most 4x/day per Remotive API terms.",
+            "editor": "stringList",
+            "default": [
+                "himalayas",
+                "jobicy",
+                "arbeitnow",
+                "remoteok",
+                "weworkremotely",
+                "hn_hiring",
+                "greenhouse",
+                "ashby"
+            ],
+            "prefill": [
+                "himalayas",
+                "jobicy",
+                "arbeitnow",
+                "remoteok",
+                "weworkremotely",
+                "hn_hiring",
+                "greenhouse",
+                "ashby"
+            ]
+        },
+        "greenhouseBoards": {
+            "title": "Greenhouse Company Slugs",
+            "type": "array",
+            "description": "Public Greenhouse board slugs (from boards.greenhouse.io/<slug>) fetched when 'greenhouse' is enabled.",
+            "editor": "stringList",
+            "default": [
+                "anthropic",
+                "stripe",
+                "cloudflare",
+                "figma",
+                "databricks",
+                "scaleai"
+            ]
+        },
+        "ashbyBoards": {
+            "title": "Ashby Company Slugs",
+            "type": "array",
+            "description": "Public Ashby job board slugs (from jobs.ashbyhq.com/<slug>) fetched when 'ashby' is enabled.",
+            "editor": "stringList",
+            "default": [
+                "linear",
+                "openai",
+                "notion",
+                "ramp",
+                "perplexity",
+                "cohere"
+            ]
+        },
+        "keywords": {
+            "title": "Include Keywords (OR match)",
+            "type": "array",
+            "description": "Keep jobs matching at least one keyword in title, company, tags, or description (leave empty for all jobs).",
+            "editor": "stringList",
+            "prefill": [
+                "ai",
+                "llm",
+                "python",
+                "machine learning"
+            ]
+        },
+        "excludeKeywords": {
+            "title": "Exclude Keywords",
+            "type": "array",
+            "description": "Drop jobs whose title contains any of these terms (e.g. 'intern', 'sales', 'unpaid').",
+            "editor": "stringList"
+        },
+        "aiMlOnly": {
+            "title": "AI / ML Roles Only",
+            "type": "boolean",
+            "description": "Return only jobs classified as AI, ML, LLM, Agent, NLP, CV, or MLOps roles.",
+            "default": false
+        },
+        "remoteOnly": {
+            "title": "Remote Roles Only",
+            "type": "boolean",
+            "description": "Filter ATS boards (Greenhouse/Ashby/HN) to keep only remote-friendly listings.",
+            "default": true
+        },
+        "remoteScopes": {
+            "title": "Allowed Remote Regions",
+            "type": "array",
+            "description": "Optional filter on normalized region: worldwide, us, eu, uk, canada, apac, latam, regional, unspecified.",
+            "editor": "stringList"
+        },
+        "seniorityLevels": {
+            "title": "Allowed Seniority Levels",
+            "type": "array",
+            "description": "Optional filter: intern, junior, mid, senior, staff_principal, lead_manager, executive, unspecified.",
+            "editor": "stringList"
+        },
+        "minSalaryUsd": {
+            "title": "Minimum Annual Salary (USD)",
+            "type": "integer",
+            "description": "Keep only jobs whose normalized max (or min) annual USD salary meets this floor. Jobs without disclosed salary are excluded when > 0.",
+            "default": 0,
+            "minimum": 0
+        },
+        "publishedWithinDays": {
+            "title": "Published Within Last N Days",
+            "type": "integer",
+            "description": "Optional freshness filter (0 disables date cutoff).",
+            "default": 14,
+            "minimum": 0,
+            "maximum": 365
+        },
+        "includeDescription": {
+            "title": "Include Plain-Text Description Excerpt",
+            "type": "boolean",
+            "description": "Include cleaned description text (truncated to 1,200 chars to keep AI agent/MCP payloads compact).",
+            "default": true
+        },
+        "onlyNew": {
+            "title": "Only New Jobs (Delta Mode)",
+            "type": "boolean",
+            "description": "Persist seen job keys in an Apify named Key-Value Store and output only unseen jobs since previous runs.",
+            "default": false
+        },
+        "stateStoreName": {
+            "title": "Delta State Store Name",
+            "type": "string",
+            "description": "Named Key-Value Store for onlyNew deduplication.",
+            "default": "remote-tech-ai-jobs-delta",
+            "editor": "textfield"
+        },
+        "perSourceLimit": {
+            "title": "Max Raw Jobs per Source",
+            "type": "integer",
+            "description": "Upper limit fetched from each enabled board before deduplication and filtering.",
+            "default": 100,
+            "minimum": 10,
+            "maximum": 500
+        },
+        "maxItems": {
+            "title": "Max Output Jobs",
+            "type": "integer",
+            "description": "Hard cap on total deduplicated jobs pushed to dataset.",
+            "default": 150,
+            "minimum": 1,
+            "maximum": 2000
+        }
+    }
+}
