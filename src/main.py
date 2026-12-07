@@ -108,12 +108,8 @@ async def _run_apify() -> None:
         kv_store = await Actor.open_key_value_store(name=state_store_name) if actor_input.get("onlyNew") else None
 
         async def charge_start() -> bool:
-            try:
-                res = await Actor.charge(event_name="actor-start", count=1)
-                return not bool(getattr(res, "event_charge_limit_reached", False))
-            except Exception as exc:
-                Actor.log.debug("Skipping actor-start charge (non-PPE/local): %s", exc)
-                return True
+            # Startup fee is billed natively by Apify via synthetic `apify-actor-start`.
+            return True
 
         async def emit(chunk: list[dict[str, Any]], event_name: str) -> tuple[int, bool]:
             try:

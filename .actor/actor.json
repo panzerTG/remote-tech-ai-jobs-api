@@ -9,6 +9,7 @@
         "templateId": "python-empty"
     },
     "input": "./input_schema.json",
+    "output": "./output_schema.json",
     "dockerfile": "../Dockerfile",
     "minMemoryMbytes": 128,
     "maxMemoryMbytes": 512,

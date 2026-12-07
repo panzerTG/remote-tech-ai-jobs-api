@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Remote Tech & AI Jobs Aggregator Output",
+    "description": "Deduplicated, normalized remote tech and AI/ML job listings plus the per-source run summary record.",
+    "type": "object",
+    "properties": {
+        "jobs": {
+            "type": "string",
+            "title": "Deduplicated Job Listings (JSON)",
+            "description": "All normalized job items written to the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary",
+            "description": "JSON summary with per-source counts, deduplication totals, emitted count, and any source errors.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

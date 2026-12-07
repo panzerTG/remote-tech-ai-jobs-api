@@ -34,7 +34,7 @@ Every record preserves **full source attribution** and **direct canonical URLs**
 
 | Event | Price (USD) | Notes |
 | :--- | :--- | :--- |
-| `actor-start` | `$0.002` | Once per run |
+| `apify-actor-start` | `$0.00005` | Official start event (per 128 MB unit) |
 | `job-item` | `$0.0005` | `$0.50` per 1,000 deduplicated jobs returned |
 
 Respects `maxTotalChargeUsd` budget limits automatically.

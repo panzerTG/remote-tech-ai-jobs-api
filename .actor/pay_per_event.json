@@ -1,8 +1,8 @@
 {
-    "actor-start": {
-        "eventTitle": "Actor run started",
-        "eventDescription": "Base fee charged once per run.",
-        "eventPriceUsd": 0.002
+    "apify-actor-start": {
+        "eventTitle": "Actor Start",
+        "eventDescription": "Official Apify run start event (waives the first 5 seconds of platform compute costs).",
+        "eventPriceUsd": 0.00005
     },
     "job-item": {
         "eventTitle": "Deduplicated job listing",
