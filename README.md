@@ -61,7 +61,7 @@ Respects `maxTotalChargeUsd` budget limits automatically.
   "mcpServers": {
     "apify": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=<YOUR_USERNAME>~remote-tech-ai-jobs-api"
+      "url": "https://mcp.apify.com/?tools=panzertg~remote-tech-ai-jobs-api"
     }
   }
 }
