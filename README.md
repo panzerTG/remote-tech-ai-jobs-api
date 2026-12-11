@@ -4,6 +4,8 @@ Fast, proxy-free, **cross-board deduplicated** feed of remote software engineeri
 
 Every record preserves **full source attribution** and **direct canonical URLs** back to the originating platform.
 
+- **Run hosted on Apify Store (Pay-Per-Event)**: https://apify.com/panzertg/remote-tech-ai-jobs-api
+
 ## Included Official Sources
 
 | Source | Type | Highlights |
